@@ -1,5 +1,7 @@
 /categories /category/ 301
 /categories/ /category/ 301
+/_static / 301
+/_static/ / 301
 /feed /index.xml 301
 /feed/ /index.xml 301
 /feed/feed /index.xml 301
@@ -39,4 +41,7 @@
 /category/*/feed/ /category/:splat/index.xml 301
 /tag/*/feed /tags/:splat/index.xml 301
 /tag/*/feed/ /tags/:splat/index.xml 301
+/tag /tags/ 301
+/tag/ /tags/ 301
+/tag/* /tags/:splat 301
 /categories/* /category/:splat 301

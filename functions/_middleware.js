@@ -14,6 +14,12 @@ const contentFilters = [
 
 export function onRequest(context) {
   const url = new URL(context.request.url);
+  if (["/comments/feed", "/comments/feed/"].includes(url.pathname)) {
+    return new Response("This feed is no longer available.", {
+      status: 410,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
   if (!["/", "/index.php", "/index.php/"].includes(url.pathname)) {
     return context.next();
   }

@@ -65,6 +65,9 @@ future posts, and expired posts, and removes obsolete generated archives.
 Category URLs use `/category/`. On Cloudflare Pages, `static/_redirects` permanently
 redirects `/categories/` and its descendants to the matching `/category/` URLs,
 including pagination and feeds. These HTTP redirects are not applied by `hugo server`.
+Legacy WordPress tag pages under `/tag/` permanently redirect to the matching Hugo
+`/tags/` page, and the obsolete `/_static/` directory redirects to the home page.
+Tag-feed redirects are listed below.
 
 The main WordPress feed aliases permanently redirect on Cloudflare Pages:
 
@@ -112,8 +115,9 @@ The SQL Server category feed includes its historical child categories.
 Reference snapshots: [main RSS (2025)](https://web.archive.org/web/20250816121050/https://spaghettidba.com/feed/),
 [Atom (2025)](https://web.archive.org/web/20250821022444/https://spaghettidba.com/feed/atom/),
 and [category page feed links (2011)](https://web.archive.org/web/20111230065243/http://spaghettidba.com/category/sql-server/).
-The audit found 162 feed URLs: all 89 non-comment feeds are covered; the 73
-site/post/page comment feeds are intentionally not redirected to article feeds.
+The audit found 162 feed URLs: all 89 non-comment feeds are covered. The 73
+site/post/page comment feeds are not redirected to article feeds; the global
+`/comments/feed/` endpoint returns `410 Gone` because no equivalent comments feed exists.
 
 `functions/_middleware.js` handles `/?feed=feed|rss|rss2|rdf|atom` and equivalent
 queries on `/index.php`, using the same destinations and retaining unrelated query
